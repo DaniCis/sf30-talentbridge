@@ -3,7 +3,7 @@
 > 30-day Salesforce challenge: building a recruitment app for **TalentBridge**,
 > a fictional IT staffing agency in Hyderabad 🇮🇳
 
-![Progress](https://img.shields.io/badge/progress-3%2F30%20days-00A1E0?style=flat-square&logo=salesforce&logoColor=white)
+![Progress](https://img.shields.io/badge/progress-4%2F30%20days-00A1E0?style=flat-square&logo=salesforce&logoColor=white)
 ![Org](https://img.shields.io/badge/org-Developer%20Edition-032D60?style=flat-square)
 
 ## 🗺️ Progress
@@ -13,6 +13,7 @@
 | 1 | Meet Your Client: TalentBridge | ✅ |
 | 2 | Job Openings | ✅ |
 | 3 | Candidates & Applications | ✅ |
+| 4 | Validation Rules & Formulas | ✅ |
 
 ---
 
@@ -73,5 +74,25 @@ roll-ups only work on the master side of a master-detail relationship, and
 `Client__c` is a lookup.
 
 ---
+
+### 🛡️ Day 4 — Validation Rules & Formulas
+
+**🛠️ What I built**
+- `Experience_Not_Negative`: a validation rule on Candidate that blocks negative experience 🚫
+- `Job_Must_Be_Open`: a validation rule on Application that blocks new applications to closed jobs
+- `Meets Experience`: a checkbox formula on Application that compares the candidate's
+  experience with the job's minimum ✅
+
+**💡 Learned:** A validation rule's formula describes the error: if it returns TRUE,
+the save is blocked. With `__r` a formula can read fields from related records,
+like `Job_Opening__r.Status__c`.
+
+**⭐ Bonus:** The closed-job rule uses `ISNEW()` so it only blocks new applications.
+Without it, once a client closes a job, recruiters couldn't edit its existing
+applications anymore (for example, to mark a candidate as Hired or Rejected).
+
+---
+
+📢 Following along on LinkedIn with **#PermiesIntelliSF30**
 
 📢 Following along on LinkedIn with **#PermiesIntelliSF30**
