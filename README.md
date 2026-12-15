@@ -94,5 +94,3 @@ applications anymore (for example, to mark a candidate as Hired or Rejected).
 ---
 
 📢 Following along on LinkedIn with **#PermiesIntelliSF30**
-
-📢 Following along on LinkedIn with **#PermiesIntelliSF30**
