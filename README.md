@@ -3,7 +3,7 @@
 > 30-day Salesforce challenge: building a recruitment app for **TalentBridge**,
 > a fictional IT staffing agency in Hyderabad 🇮🇳
 
-![Progress](https://img.shields.io/badge/progress-4%2F30%20days-00A1E0?style=flat-square&logo=salesforce&logoColor=white)
+![Progress](https://img.shields.io/badge/progress-5%2F30%20days-00A1E0?style=flat-square&logo=salesforce&logoColor=white)
 ![Org](https://img.shields.io/badge/org-Developer%20Edition-032D60?style=flat-square)
 
 ## 🗺️ Progress
@@ -14,6 +14,7 @@
 | 2 | Job Openings | ✅ |
 | 3 | Candidates & Applications | ✅ |
 | 4 | Validation Rules & Formulas | ✅ |
+| 5 | Who Can See and Edit What | ✅ |
 
 ---
 
@@ -93,4 +94,24 @@ applications anymore (for example, to mark a candidate as Hired or Rejected).
 
 ---
 
+### 🔐 Day 5 — Who Can See and Edit What
+
+**🛠️ What I built**
+- A **Hiring Manager** user with the Standard User profile 👤
+- Field-Level Security: `Stage__c` is **Read-Only** for Standard User
+- **TB Hiring Manager** permission set: Read on Job Opening, Candidate and Application 👀
+- **TB Recruiter** permission set: Read, Create and Edit on all three objects,
+  plus Edit Access on Stage ✏️
+- Tested both with "Login As": Stage was read-only, then editable with TB Recruiter
+
+**💡 Learned:** Permissions in Salesforce only add up. The profile gives the
+minimum, and permission sets grant extra access on top. They never take
+access away.
+
+**⭐ Bonus:** Admins can log in as any user after enabling it in
+`Setup > Login Access Policies`. Companies prefer permission sets because a user
+can have only one profile but many permission sets, so access is built from small
+reusable blocks instead of one profile for every combination.
+
+---
 📢 Following along on LinkedIn with **#PermiesIntelliSF30**
