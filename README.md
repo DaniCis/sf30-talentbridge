@@ -3,7 +3,7 @@
 > 30-day Salesforce challenge: building a recruitment app for **TalentBridge**,
 > a fictional IT staffing agency in Hyderabad 🇮🇳
 
-![Progress](https://img.shields.io/badge/progress-5%2F30%20days-00A1E0?style=flat-square&logo=salesforce&logoColor=white)
+![Progress](https://img.shields.io/badge/progress-6%2F30%20days-00A1E0?style=flat-square&logo=salesforce&logoColor=white)
 ![Org](https://img.shields.io/badge/org-Developer%20Edition-032D60?style=flat-square)
 
 ## 🗺️ Progress
@@ -13,8 +13,9 @@
 | 1 | Meet Your Client: TalentBridge | ✅ |
 | 2 | Job Openings | ✅ |
 | 3 | Candidates & Applications | ✅ |
-| 4 | Validation Rules & Formulas | ✅ |
-| 5 | Who Can See and Edit What | ✅ |
+| 4 | Rules That Protect the Data | ✅ |
+| 5 | Recruiters and Hiring Managers | ✅ |
+| 6 | Interview Reminders with Flow | ✅ |
 
 ---
 
