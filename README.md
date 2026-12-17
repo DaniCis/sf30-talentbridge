@@ -114,4 +114,28 @@ can have only one profile but many permission sets, so access is built from smal
 reusable blocks instead of one profile for every combination.
 
 ---
+
+### ⚡ Day 6 — A Flow That Remembers
+
+**🛠️ What I built**
+- **Interview Reminder**: a record-triggered Flow on Application 🔁
+- Entry condition: `Stage__c` equals Interview, and it runs only when a record is
+  updated to meet the condition
+- A **Create Records** element that creates a High-priority Task
+  "Schedule interview", due in 2 days (`TODAY() + 2`) 📅
+- The task goes to the job's owner (`{!$Record.Job_Opening__r.OwnerId}`), because
+  Applications are detail records with no owner of their own
+- Tested with Priya's application: the task appeared under Activity, and saving
+  again didn't create a duplicate
+
+**💡 Learned:** "Only when a record is updated to meet the condition requirements"
+makes the flow run once, when the record changes into the condition, not on
+every save. This is also why I ticked Allow Activities on Day 3: without it,
+Applications couldn't have tasks.
+
+**⭐ Bonus:** In Debug, Arjun's application (Stage: Applied) didn't meet the entry
+condition Stage = Interview, so the flow stopped at the Start and never reached
+Create Records.
+
+---
 📢 Following along on LinkedIn with **#PermiesIntelliSF30**
