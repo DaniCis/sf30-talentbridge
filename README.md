@@ -3,8 +3,9 @@
 > 30-day Salesforce challenge: building a recruitment app for **TalentBridge**,
 > a fictional IT staffing agency in Hyderabad 🇮🇳
 
-![Progress](https://img.shields.io/badge/progress-6%2F30%20days-00A1E0?style=flat-square&logo=salesforce&logoColor=white)
+![Progress](https://img.shields.io/badge/progress-7%2F30%20days-00A1E0?style=flat-square&logo=salesforce&logoColor=white)
 ![Org](https://img.shields.io/badge/org-Developer%20Edition-032D60?style=flat-square)
+![Week](https://img.shields.io/badge/week%201-complete-2E844A?style=flat-square)
 
 ## 🗺️ Progress
 
@@ -16,6 +17,7 @@
 | 4 | Rules That Protect the Data | ✅ |
 | 5 | Recruiters and Hiring Managers | ✅ |
 | 6 | Interview Reminders with Flow | ✅ |
+| 7 | Loading Data with Apex | ✅ |
 
 ---
 
@@ -139,4 +141,33 @@ condition Stage = Interview, so the flow stopped at the Start and never reached
 Create Records.
 
 ---
+
+### 🧑‍💻 Day 7 — Loading Data with Apex
+
+**🛠️ What I built**
+- Enabled the **Developer Console** and ran Apex in Execute Anonymous
+- A first `insert` of 3 candidates that **failed**: Kiran had -1 years and hit my
+  Day 4 validation rule 🚫
+- A fixed script with `Database.insert(people, false)` that saves the valid rows
+  and logs the failed ones
+- A **SOQL** query to find the Salesforce Developer job, plus applications created
+  only for the saved candidates (Applicant Count is now 3) 📊
+- Added Kiran by hand with the corrected value (1 year)
+
+**💡 Learned:** A plain `insert` is all-or-nothing: one bad row rolls back the whole
+batch. `Database.insert(records, false)` allows a partial save and returns a
+result for every row. Validation rules apply to code too, not just to the UI.
+
+**⭐ Bonus — Incident note:**
+> **Incident:** Loading 3 new candidates for Salesforce Developer with Apex failed
+> because Kiran Kumar had -1 years of experience, which our validation rule blocks.
+> **Why nothing was saved:** a plain `insert` is all-or-nothing, so one bad row rolled
+> back the whole batch, including the two valid candidates.
+> **Fix:** switched to `Database.insert(records, false)` to save valid rows and log
+> failures, created applications only for saved candidates, and added Kiran by hand
+> with the corrected value (1 year).
+
+---
+
+
 📢 Following along on LinkedIn with **#PermiesIntelliSF30**
