@@ -3,7 +3,7 @@
 > 30-day Salesforce challenge: building a recruitment app for **TalentBridge**,
 > a fictional IT staffing agency in Hyderabad 🇮🇳
 
-![Progress](https://img.shields.io/badge/progress-7%2F30%20days-00A1E0?style=flat-square&logo=salesforce&logoColor=white)
+![Progress](https://img.shields.io/badge/progress-8%2F30%20days-00A1E0?style=flat-square&logo=salesforce&logoColor=white)
 ![Org](https://img.shields.io/badge/org-Developer%20Edition-032D60?style=flat-square)
 ![Week](https://img.shields.io/badge/week%201-complete-2E844A?style=flat-square)
 
@@ -18,6 +18,7 @@
 | 5 | Recruiters and Hiring Managers | ✅ |
 | 6 | Interview Reminders with Flow | ✅ |
 | 7 | Loading Data with Apex | ✅ |
+| 8 | Duplicate Candidates | ✅ |
 
 ---
 
@@ -169,5 +170,27 @@ result for every row. Validation rules apply to code too, not just to the UI.
 
 ---
 
+### 👯 Day 8 — Duplicate Candidates
+
+**🛠️ What I built**
+- A test duplicate: **Priya S** with Priya Sharma's email typed in CAPITALS
+- **CandidateDuplicates**: my first reusable Apex class 🧩
+  - `byEmail()`: groups candidates in a `Map` by normalized email
+  - `duplicateEmails()`: returns a `Set` with only the emails used more than once
+- Ran it from Execute Anonymous with a SOQL query: the log showed
+  `{priya.sharma@example.com}` once ✅
+- Deleted Priya S afterwards, so emails stay unique for Day 10
+
+**💡 Learned:** A class saves logic in the org so it can be reused anywhere, unlike
+an anonymous script that runs once. Small methods can build on each other:
+`duplicateEmails()` reuses `byEmail()`. And `with sharing` makes the class respect
+the running user's record access.
+
+**⭐ Bonus:** `toLowerCase()` and `trim()` normalize emails so "PRIYA@X.COM" and
+" priya@x.com " count as the same person, since text comparison is exact.
+`duplicateEmails` returns a `Set` because a Set can't hold the same value twice,
+so each duplicate email is listed only once.
+
+---
 
 📢 Following along on LinkedIn with **#PermiesIntelliSF30**
