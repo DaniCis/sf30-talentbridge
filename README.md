@@ -3,7 +3,7 @@
 > 30-day Salesforce challenge: building a recruitment app for **TalentBridge**,
 > a fictional IT staffing agency in Hyderabad 🇮🇳
 
-![Progress](https://img.shields.io/badge/progress-8%2F30%20days-00A1E0?style=flat-square&logo=salesforce&logoColor=white)
+![Progress](https://img.shields.io/badge/progress-9%2F30%20days-00A1E0?style=flat-square&logo=salesforce&logoColor=white)
 ![Org](https://img.shields.io/badge/org-Developer%20Edition-032D60?style=flat-square)
 ![Week](https://img.shields.io/badge/week%201-complete-2E844A?style=flat-square)
 
@@ -19,6 +19,7 @@
 | 6 | Interview Reminders with Flow | ✅ |
 | 7 | Loading Data with Apex | ✅ |
 | 8 | Duplicate Candidates | ✅ |
+| 9 | Questions the Client Asks | ✅ |
 
 ---
 
@@ -193,4 +194,23 @@ so each duplicate email is listed only once.
 
 ---
 
+### 🔎 Day 9 — Questions the Client Asks
+
+**🛠️ What I built**
+- Answered TalentBridge's 3 Monday questions with **SOQL** in the Query Editor:
+  - Open jobs with no applicants → **0 rows** (every open job has applicants)
+  - Who's in the Interview stage, for which job and client → child to parent,
+    two levels up with `Job_Opening__r.Client__r.Name`
+  - Applications per stage → an aggregate query with `COUNT(Id)` and `GROUP BY` in Apex 📊
+- A parent-to-children subquery: every job with its applications via `Applications__r`
+
+**💡 Learned:** SOQL reads relationships in both directions. Child to parent uses
+`__r.Field`, and parent to children uses a subquery with the child relationship
+name. Aggregate queries return `AggregateResult` rows, read with `row.get()`.
+
+**⭐ Bonus:** A bind variable (`:minYears`) passes an Apex value into SOQL as pure
+data, so it can't change the query itself. Building a query by joining strings
+opens the door to SOQL injection.
+
+---
 📢 Following along on LinkedIn with **#PermiesIntelliSF30**
