@@ -3,7 +3,7 @@
 > 30-day Salesforce challenge: building a recruitment app for **TalentBridge**,
 > a fictional IT staffing agency in Hyderabad 🇮🇳
 
-![Progress](https://img.shields.io/badge/progress-10%2F30%20days-00A1E0?style=flat-square&logo=salesforce&logoColor=white)
+![Progress](https://img.shields.io/badge/progress-11%2F30%20days-00A1E0?style=flat-square&logo=salesforce&logoColor=white)
 ![Org](https://img.shields.io/badge/org-Developer%20Edition-032D60?style=flat-square)
 ![Week](https://img.shields.io/badge/week%201-complete-2E844A?style=flat-square)
 
@@ -21,6 +21,7 @@
 | 8 | Duplicate Candidates | ✅ |
 | 9 | Questions the Client Asks | ✅ |
 | 10 | The Client Sends the Sheet Again | ✅ |
+| 11 | Hitting the Limits | ✅ |
 
 ---
 
@@ -233,6 +234,29 @@ needed to find them. DML should run once on the whole list, never inside a loop.
 **⭐ Bonus:** With two candidates sharing the same email, upsert failed with
 `DUPLICATE_EXTERNAL_ID`, because it couldn't tell which record to update.
 Marking the External ID as Unique would prevent this from the start.
+
+---
+
+### 🚦 Day 11 — Hitting the Limits
+
+**🛠️ What I built**
+- Loaded **301 records** (1 job, 150 candidates, 150 applications) with just
+  3 DML statements and no query or DML inside a loop 📦
+- Ran a "previous developer's" report with a query inside a loop and hit
+  `System.LimitException: Too many SOQL queries: 101` 💥
+- Fixed it with a single relationship query (`Candidate__r.Total_Experience__c`):
+  **1 of 100** queries used
+- Rewrote it a second way with a `Set<Id>` and a `Map<Id, Candidate__c>`:
+  **2 of 100** queries used
+
+**💡 Learned:** Salesforce shares its servers, so every transaction has governor
+limits, such as 100 SOQL queries. Code that works for 3 records can fail for 150.
+Bulkified code never runs a query or DML inside a loop, and a LimitException
+can't be caught with try/catch.
+
+**⭐ Bonus:** The Set + Map pattern is needed when records arrive without their
+related data and you can't change the original query, as in a trigger's
+`Trigger.new`, or when the objects aren't directly related.
 
 ---
 
