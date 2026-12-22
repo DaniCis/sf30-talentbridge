@@ -3,7 +3,7 @@
 > 30-day Salesforce challenge: building a recruitment app for **TalentBridge**,
 > a fictional IT staffing agency in Hyderabad 🇮🇳
 
-![Progress](https://img.shields.io/badge/progress-9%2F30%20days-00A1E0?style=flat-square&logo=salesforce&logoColor=white)
+![Progress](https://img.shields.io/badge/progress-10%2F30%20days-00A1E0?style=flat-square&logo=salesforce&logoColor=white)
 ![Org](https://img.shields.io/badge/org-Developer%20Edition-032D60?style=flat-square)
 ![Week](https://img.shields.io/badge/week%201-complete-2E844A?style=flat-square)
 
@@ -20,6 +20,7 @@
 | 7 | Loading Data with Apex | ✅ |
 | 8 | Duplicate Candidates | ✅ |
 | 9 | Questions the Client Asks | ✅ |
+| 10 | The Client Sends the Sheet Again | ✅ |
 
 ---
 
@@ -213,4 +214,26 @@ data, so it can't change the query itself. Building a query by joining strings
 opens the door to SOQL injection.
 
 ---
+
+### 🔄 Day 10 — The Client Sends the Sheet Again
+
+**🛠️ What I built**
+- Marked Candidate's **Email** as an **External ID**
+- Ran `Database.upsert()` matched on email: Rahul was **updated** (2 → 2.5 years)
+  and Meena was **created**, with no duplicates 🔄
+- Moved every Applied application for QA Engineer to Screening with one query,
+  one loop and a single `update`
+- Deleted Meena, found her in the Recycle Bin 🗑️, and restored her with `undelete`
+  using a query with `ALL ROWS`
+
+**💡 Learned:** Upsert updates existing records and creates new ones in one step,
+matched on an External ID. Normal queries skip deleted records, so `ALL ROWS` is
+needed to find them. DML should run once on the whole list, never inside a loop.
+
+**⭐ Bonus:** With two candidates sharing the same email, upsert failed with
+`DUPLICATE_EXTERNAL_ID`, because it couldn't tell which record to update.
+Marking the External ID as Unique would prevent this from the start.
+
+---
+
 📢 Following along on LinkedIn with **#PermiesIntelliSF30**
