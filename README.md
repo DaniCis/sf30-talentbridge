@@ -3,7 +3,7 @@
 > 30-day Salesforce challenge: building a recruitment app for **TalentBridge**,
 > a fictional IT staffing agency in Hyderabad 🇮🇳
 
-![Progress](https://img.shields.io/badge/progress-11%2F30%20days-00A1E0?style=flat-square&logo=salesforce&logoColor=white)
+![Progress](https://img.shields.io/badge/progress-12%2F30%20days-00A1E0?style=flat-square&logo=salesforce&logoColor=white)
 ![Org](https://img.shields.io/badge/org-Developer%20Edition-032D60?style=flat-square)
 ![Week](https://img.shields.io/badge/week%201-complete-2E844A?style=flat-square)
 
@@ -22,6 +22,7 @@
 | 9 | Questions the Client Asks | ✅ |
 | 10 | The Client Sends the Sheet Again | ✅ |
 | 11 | Hitting the Limits | ✅ |
+| 12 | Your First Trigger | ✅ |
 
 ---
 
@@ -257,6 +258,29 @@ can't be caught with try/catch.
 **⭐ Bonus:** The Set + Map pattern is needed when records arrive without their
 related data and you can't change the original query, as in a trigger's
 `Trigger.new`, or when the objects aren't directly related.
+
+---
+### 🎯 Day 12 — Your First Trigger
+
+**🛠️ What I built**
+- **ApplicationTriggerHandler**: a handler class with the logic, bulk-safe from the start 🧩
+  - `blockDuplicates()`: one query plus a `Set` of `Candidate|Job` keys, so a candidate
+    can't apply twice for the same job (even two copies in the same batch)
+  - `closeFilledJobs()`: closes the job automatically when an application moves to Hired
+- **ApplicationTrigger** on `Application__c` (`before insert`, `after update`) that
+  only calls the handler
+- Tested in the app: Arjun's second application to QA Engineer was blocked 🚫, and
+  hiring Priya closed the Salesforce Developer job ✅
+
+**💡 Learned:** Validation rules can't look at other records, but triggers can.
+`before` triggers are for checking or blocking records before they're saved, and
+`after` triggers are for changes to other objects. `addError()` stops the save and
+shows the message to the user.
+
+**⭐ Bonus:** The trigger only routes events to the handler, so the logic lives in a
+class that's reusable, testable and easy to maintain. `closeFilledJobs` compares
+with `Trigger.oldMap` so it acts only when Stage changes to Hired, not on every
+save of an application that was already Hired.
 
 ---
 
