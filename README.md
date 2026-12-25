@@ -3,9 +3,9 @@
 > 30-day Salesforce challenge: building a recruitment app for **TalentBridge**,
 > a fictional IT staffing agency in Hyderabad 🇮🇳
 
-![Progress](https://img.shields.io/badge/progress-13%2F30%20days-00A1E0?style=flat-square&logo=salesforce&logoColor=white)
+![Progress](https://img.shields.io/badge/progress-14%2F30%20days-00A1E0?style=flat-square&logo=salesforce&logoColor=white)
 ![Org](https://img.shields.io/badge/org-Developer%20Edition-032D60?style=flat-square)
-![Week](https://img.shields.io/badge/week%201-complete-2E844A?style=flat-square)
+![Week](https://img.shields.io/badge/week%202-complete-2E844A?style=flat-square)
 
 ## 🗺️ Progress
 
@@ -24,6 +24,7 @@
 | 11 | Hitting the Limits | ✅ |
 | 12 | Your First Trigger | ✅ |
 | 13 | Prove It Works: Test Classes | ✅ |
+| 14 | Break-Fix Lab: The Bulk Hire | ✅ |
 
 ---
 
@@ -46,7 +47,6 @@ records and CVs grow fast, extra storage is expensive, and personal data shouldn
 be kept forever.
 
 ---
-
 ### 📋 Day 2 — Job Openings
 
 **🛠️ What I built**
@@ -64,7 +64,6 @@ anytime. Its **API name** (e.g. `Min_Experience__c`) is what code, formulas and
 integrations use, so changing it later can break things.
 
 ---
-
 ### 🔗 Day 3 — Candidates & Applications
 
 **🛠️ What I built**
@@ -84,7 +83,6 @@ roll-ups only work on the master side of a master-detail relationship, and
 `Client__c` is a lookup.
 
 ---
-
 ### 🛡️ Day 4 — Validation Rules & Formulas
 
 **🛠️ What I built**
@@ -102,7 +100,6 @@ Without it, once a client closes a job, recruiters couldn't edit its existing
 applications anymore (for example, to mark a candidate as Hired or Rejected).
 
 ---
-
 ### 🔐 Day 5 — Who Can See and Edit What
 
 **🛠️ What I built**
@@ -123,7 +120,6 @@ can have only one profile but many permission sets, so access is built from smal
 reusable blocks instead of one profile for every combination.
 
 ---
-
 ### ⚡ Day 6 — A Flow That Remembers
 
 **🛠️ What I built**
@@ -147,7 +143,6 @@ condition Stage = Interview, so the flow stopped at the Start and never reached
 Create Records.
 
 ---
-
 ### 🧑‍💻 Day 7 — Loading Data with Apex
 
 **🛠️ What I built**
@@ -174,7 +169,6 @@ result for every row. Validation rules apply to code too, not just to the UI.
 > with the corrected value (1 year).
 
 ---
-
 ### 👯 Day 8 — Duplicate Candidates
 
 **🛠️ What I built**
@@ -197,7 +191,6 @@ the running user's record access.
 so each duplicate email is listed only once.
 
 ---
-
 ### 🔎 Day 9 — Questions the Client Asks
 
 **🛠️ What I built**
@@ -217,7 +210,6 @@ data, so it can't change the query itself. Building a query by joining strings
 opens the door to SOQL injection.
 
 ---
-
 ### 🔄 Day 10 — The Client Sends the Sheet Again
 
 **🛠️ What I built**
@@ -238,7 +230,6 @@ needed to find them. DML should run once on the whole list, never inside a loop.
 Marking the External ID as Unique would prevent this from the start.
 
 ---
-
 ### 🚦 Day 11 — Hitting the Limits
 
 **🛠️ What I built**
@@ -301,6 +292,29 @@ the code under test a fresh set of governor limits.
 **⭐ Bonus:** I broke the code on purpose by changing `'Hired'` to `'Offered'`.
 `hiringClosesTheJob` failed with "Assertion Failed: Expected: Closed, Actual: Open",
 proving the test catches the bug. Then I put it back. 🛠️
+
+---
+### 🚨 Day 14 — Break-Fix Lab: The Bulk Hire
+
+**🛠️ What I did**
+- **Reproduced** the incident: a teammate's "simplified" `closeFilledJobs` crashed when
+  150 applications were marked as Hired in one update 💥
+- **Found** two problems: a query and DML inside the loop (not bulk-safe), and the
+  missing `oldMap` check (it ran on every save, not just on the change to Hired)
+- **Fixed** it by restoring the bulkified Day 12 version
+- **Prevented** it with a new test, `hiring150AtOnceClosesTheJob`, so 4 tests now pass ✅
+
+**💡 Learned:** My Day 13 tests passed even with the broken code, because none of them
+updated many records at once. Tests only protect what they actually test, so bulk
+scenarios need their own tests for both insert and update.
+
+**⭐ Bonus — Incident note:**
+> **What failed:** Marking 150 load-test applications as Hired in one update crashed
+> with "Too many SOQL queries: 101", and none of the 150 records were saved.
+> **Root cause:** A simplified `closeFilledJobs` ran a query and an update inside the
+> loop and dropped the `oldMap` check, so it wasn't bulk-safe and ran on every save.
+> **Prevention:** I restored the bulkified version and added
+> `hiring150AtOnceClosesTheJob`, which fails if anyone reintroduces this bug.
 
 ---
 
