@@ -3,7 +3,7 @@
 > 30-day Salesforce challenge: building a recruitment app for **TalentBridge**,
 > a fictional IT staffing agency in Hyderabad 🇮🇳
 
-![Progress](https://img.shields.io/badge/progress-12%2F30%20days-00A1E0?style=flat-square&logo=salesforce&logoColor=white)
+![Progress](https://img.shields.io/badge/progress-13%2F30%20days-00A1E0?style=flat-square&logo=salesforce&logoColor=white)
 ![Org](https://img.shields.io/badge/org-Developer%20Edition-032D60?style=flat-square)
 ![Week](https://img.shields.io/badge/week%201-complete-2E844A?style=flat-square)
 
@@ -23,6 +23,7 @@
 | 10 | The Client Sends the Sheet Again | ✅ |
 | 11 | Hitting the Limits | ✅ |
 | 12 | Your First Trigger | ✅ |
+| 13 | Prove It Works: Test Classes | ✅ |
 
 ---
 
@@ -281,6 +282,25 @@ shows the message to the user.
 class that's reusable, testable and easy to maintain. `closeFilledJobs` compares
 with `Trigger.oldMap` so it acts only when Stage changes to Hired, not on every
 save of an application that was already Hired.
+
+---
+### 🧪 Day 13 — Prove It Works: Test Classes
+
+**🛠️ What I built**
+- **ApplicationTriggerTest**: a test class with `@TestSetup` data and 3 tests ✅
+  - `blocksASecondApplicationForTheSameJob`: the duplicate is blocked with the right message
+  - `hiringClosesTheJob`: moving an application to Hired closes the job
+  - `handles200ApplicationsAtOnce`: the trigger handles 200 records in one batch
+- All 3 tests pass, with high code coverage on `ApplicationTriggerHandler` 📊
+
+**💡 Learned:** Salesforce needs at least 75% test coverage to deploy Apex to
+production, but the real value is catching mistakes before the client does. Test
+data exists only during the test and is rolled back, and `Test.startTest()` gives
+the code under test a fresh set of governor limits.
+
+**⭐ Bonus:** I broke the code on purpose by changing `'Hired'` to `'Offered'`.
+`hiringClosesTheJob` failed with "Assertion Failed: Expected: Closed, Actual: Open",
+proving the test catches the bug. Then I put it back. 🛠️
 
 ---
 
