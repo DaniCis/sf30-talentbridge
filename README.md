@@ -3,7 +3,7 @@
 > 30-day Salesforce challenge: building a recruitment app for **TalentBridge**,
 > a fictional IT staffing agency in Hyderabad 🇮🇳
 
-![Progress](https://img.shields.io/badge/progress-14%2F30%20days-00A1E0?style=flat-square&logo=salesforce&logoColor=white)
+![Progress](https://img.shields.io/badge/progress-15%2F30%20days-00A1E0?style=flat-square&logo=salesforce&logoColor=white)
 ![Org](https://img.shields.io/badge/org-Developer%20Edition-032D60?style=flat-square)
 ![Week](https://img.shields.io/badge/week%202-complete-2E844A?style=flat-square)
 
@@ -25,6 +25,7 @@
 | 12 | Your First Trigger | ✅ |
 | 13 | Prove It Works: Test Classes | ✅ |
 | 14 | Break-Fix Lab: The Bulk Hire | ✅ |
+| 15 | Each Client Sees Only Its Own Jobs | ✅ |
 
 ---
 
@@ -315,6 +316,28 @@ scenarios need their own tests for both insert and update.
 > loop and dropped the `oldMap` check, so it wasn't bulk-safe and ran on every save.
 > **Prevention:** I restored the bulkified version and added
 > `hiring150AtOnceClosesTheJob`, which fails if anyone reintroduces this bug.
+
+---
+### 🔒 Day 15 — Each Client Sees Only Its Own Jobs
+
+**🛠️ What I built**
+- Set **Job Opening** to **Private** in Organization-Wide Defaults. Application is
+  **Controlled by Parent**, so it inherits access from its job
+- An **Apex Sharing Reason**, `Hiring_Manager`, so shares survive owner changes
+- A `Hiring_Manager__c` field on Account (Lookup to User), set for Nimbus Software 👤
+- **JobSharing**: an Apex class that creates `Job_Opening__Share` records for each
+  client's hiring manager, bulk-safe with a Set and a Map
+- Tested with "Login As": the hiring manager sees only Nimbus jobs, and Orbit
+  Fintech's jobs are hidden 🔒
+
+**💡 Learned:** Sharing in Salesforce starts closed (OWD Private) and is opened
+record by record. Every private object gets a `__Share` object, and Apex managed
+sharing with a sharing reason gives precise, durable access.
+
+**⭐ Bonus:** `with sharing` makes a class respect the running user's record access,
+while `without sharing` ignores it and sees every record. Use `with sharing` by
+default for code that acts for a user, and `without sharing` only for system
+processes that must work no matter who triggers them.
 
 ---
 
