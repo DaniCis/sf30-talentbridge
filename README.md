@@ -3,7 +3,7 @@
 > 30-day Salesforce challenge: building a recruitment app for **TalentBridge**,
 > a fictional IT staffing agency in Hyderabad 🇮🇳
 
-![Progress](https://img.shields.io/badge/progress-15%2F30%20days-00A1E0?style=flat-square&logo=salesforce&logoColor=white)
+![Progress](https://img.shields.io/badge/progress-16%2F30%20days-00A1E0?style=flat-square&logo=salesforce&logoColor=white)
 ![Org](https://img.shields.io/badge/org-Developer%20Edition-032D60?style=flat-square)
 ![Week](https://img.shields.io/badge/week%202-complete-2E844A?style=flat-square)
 
@@ -26,6 +26,7 @@
 | 13 | Prove It Works: Test Classes | ✅ |
 | 14 | Break-Fix Lab: The Bulk Hire | ✅ |
 | 15 | Each Client Sees Only Its Own Jobs | ✅ |
+| 16 | When Things Go Wrong | ✅ |
 
 ---
 
@@ -338,6 +339,29 @@ sharing with a sharing reason gives precise, durable access.
 while `without sharing` ignores it and sees every record. Use `with sharing` by
 default for code that acts for a user, and `without sharing` only for system
 processes that must work no matter who triggers them.
+
+---
+### 🧯 Day 16 — When Things Go Wrong
+
+**🛠️ What I built**
+- **Error Log** object (`Error_Log__c`) with auto number `LOG-{00000}`, Source,
+  Severity (ERROR / WARN / INFO) and Message 📝
+- **ApplicationException**: a custom exception for clear, user-friendly errors
+- **Logger** (`without sharing`): saves the error type, message and stack trace
+- **StageService.moveAll()**: rejects unknown stages with a clear message, and logs
+  failed saves instead of showing a red technical error
+- Tested both failures: "Unknown stage: Interviewing" was caught and shown cleanly,
+  and an update on a deleted application returned 0 and created **LOG-00001** ✅
+
+**💡 Learned:** Users and developers need different things when something fails: a
+clear message for the user and the full technical detail for the developer. Errors
+from the caller should be thrown with a clear message, while unexpected save errors
+can be caught and logged.
+
+**⭐ Bonus:** Logger is `without sharing` because logging is a system process that
+must work for any user, whatever their record access. The log survives because the
+catch block handles the error and the transaction ends normally. If the exception
+were thrown again, the whole transaction, log included, would roll back.
 
 ---
 
