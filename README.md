@@ -3,7 +3,7 @@
 > 30-day Salesforce challenge: building a recruitment app for **TalentBridge**,
 > a fictional IT staffing agency in Hyderabad 🇮🇳
 
-![Progress](https://img.shields.io/badge/progress-16%2F30%20days-00A1E0?style=flat-square&logo=salesforce&logoColor=white)
+![Progress](https://img.shields.io/badge/progress-17%2F30%20days-00A1E0?style=flat-square&logo=salesforce&logoColor=white)
 ![Org](https://img.shields.io/badge/org-Developer%20Edition-032D60?style=flat-square)
 ![Week](https://img.shields.io/badge/week%202-complete-2E844A?style=flat-square)
 
@@ -27,6 +27,7 @@
 | 14 | Break-Fix Lab: The Bulk Hire | ✅ |
 | 15 | Each Client Sees Only Its Own Jobs | ✅ |
 | 16 | When Things Go Wrong | ✅ |
+| 17 | Settings the Client Can Change | ✅ |
 
 ---
 
@@ -362,6 +363,28 @@ can be caught and logged.
 must work for any user, whatever their record access. The log survives because the
 catch block handles the error and the transaction ends normally. If the exception
 were thrown again, the whole transaction, log included, would roll back.
+
+---
+### ⚙️ Day 17 — Settings the Client Can Change
+
+**🛠️ What I built**
+- A **Custom Metadata Type**, `Recruiting_Setting__mdt`, with Max Active Applications
+  and Stale After Days, plus a **Default** record (1 and 14) ⚙️
+- **RecruitingSettings**: reads the setting with `getInstance()`, caches it, and falls
+  back to safe defaults if the record is missing
+- `limitActiveApplications()` in the trigger handler: one aggregate query counts each
+  candidate's active applications and blocks anyone over the limit 🚫
+- Tested on a new **Admin Consultant** job: Arjun was blocked with limit 1 and allowed
+  after I changed the setting to 2, with **no code changed** ✅
+
+**💡 Learned:** A number in code means a developer every time the client changes their
+mind. Custom Metadata moves that decision into configuration that an admin can
+change in Setup, and `getInstance()` doesn't use SOQL queries.
+
+**⭐ Bonus:** A Custom Metadata record is metadata, so it deploys from a test org to
+production together with the code. A Custom Setting's values are data and must be
+re-entered in each org, and a constant means a code change and a new deployment
+every time.
 
 ---
 
