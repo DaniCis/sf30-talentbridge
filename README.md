@@ -3,7 +3,7 @@
 > 30-day Salesforce challenge: building a recruitment app for **TalentBridge**,
 > a fictional IT staffing agency in Hyderabad 🇮🇳
 
-![Progress](https://img.shields.io/badge/progress-18%2F30%20days-00A1E0?style=flat-square&logo=salesforce&logoColor=white)
+![Progress](https://img.shields.io/badge/progress-19%2F30%20days-00A1E0?style=flat-square&logo=salesforce&logoColor=white)
 ![Org](https://img.shields.io/badge/org-Developer%20Edition-032D60?style=flat-square)
 ![Week](https://img.shields.io/badge/week%202-complete-2E844A?style=flat-square)
 
@@ -29,6 +29,7 @@
 | 16 | When Things Go Wrong | ✅ |
 | 17 | Settings the Client Can Change | ✅ |
 | 18 | Work in the Background | ✅ |
+| 19 | The Night Shift | ✅ |
 
 ---
 
@@ -410,5 +411,28 @@ candidates. With an after update trigger, the job's update would enqueue another
 job, and so on, creating an endless chain of jobs.
 
 ---
+### 🌙 Day 19 — The Night Shift
 
+**🛠️ What I built**
+- An **Is Stale** checkbox on Application 🚩
+- **StaleApplicationBatch**: one class that is both **Batch Apex** and **Schedulable**
+  - `start()`: finds active applications not updated in X days (X comes from
+    Custom Metadata, Day 17)
+  - `execute()`: flags each chunk of up to 200 records, each in its own transaction
+  - `finish()`: wraps up the job
+- Tested with Stale After Days = 0: the batch completed in **Setup > Apex Jobs** and
+  flagged every active application ✅
+- Scheduled it every night at 2 AM with `System.schedule()`, visible in
+  **Setup > Scheduled Jobs** ⏰
+
+**💡 Learned:** Batch Apex splits thousands of records into chunks, and every chunk
+gets fresh governor limits. Scheduled jobs run in the time zone of the user who
+scheduled them, so my Asia/Kolkata setting from Day 1 means 2 AM in India.
+
+**⭐ Bonus:** `0 0 2 * * ?` = seconds 0, minutes 0, hour 2, every day of the month,
+every month, no specific weekday: every day at 2:00 AM. Every weekday at 7 AM is
+`0 0 7 ? * MON-FRI`. Either the day-of-month or the day-of-week field must always
+be `?`.
+
+---
 📢 Following along on LinkedIn with **#PermiesIntelliSF30**
