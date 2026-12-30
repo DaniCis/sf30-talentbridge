@@ -3,7 +3,7 @@
 > 30-day Salesforce challenge: building a recruitment app for **TalentBridge**,
 > a fictional IT staffing agency in Hyderabad 🇮🇳
 
-![Progress](https://img.shields.io/badge/progress-17%2F30%20days-00A1E0?style=flat-square&logo=salesforce&logoColor=white)
+![Progress](https://img.shields.io/badge/progress-18%2F30%20days-00A1E0?style=flat-square&logo=salesforce&logoColor=white)
 ![Org](https://img.shields.io/badge/org-Developer%20Edition-032D60?style=flat-square)
 ![Week](https://img.shields.io/badge/week%202-complete-2E844A?style=flat-square)
 
@@ -28,6 +28,7 @@
 | 15 | Each Client Sees Only Its Own Jobs | ✅ |
 | 16 | When Things Go Wrong | ✅ |
 | 17 | Settings the Client Can Change | ✅ |
+| 18 | Work in the Background | ✅ |
 
 ---
 
@@ -385,6 +386,28 @@ change in Setup, and `getInstance()` doesn't use SOQL queries.
 production together with the code. A Custom Setting's values are data and must be
 re-entered in each org, and a constant means a code change and a new deployment
 every time.
+
+---
+### ⏳ Day 18 — Work in the Background
+
+**🛠️ What I built**
+- A **Profile Score** field on Candidate (0–100) 📊
+- **CandidateScoringJob**: a **Queueable** class that scores each candidate
+  (+25 each for email, phone, experience and at least one application)
+- Ran it by hand with `System.enqueueJob()` and watched it go from Queued to
+  Completed in **Setup > Apex Jobs**
+- **CandidateTrigger** (`after insert`) that scores new candidates automatically in
+  the background ⚙️
+- **CandidateScoringJobTest**: proves a complete profile scores 100 and a new
+  candidate is scored by the trigger ✅
+
+**💡 Learned:** A Queueable runs in the background, so the user doesn't wait, and it
+gets higher governor limits. In tests, async jobs only run when `Test.stopTest()` is
+called, which is what lets the test check the result.
+
+**⭐ Bonus:** The trigger runs only after insert because the job itself updates
+candidates. With an after update trigger, the job's update would enqueue another
+job, and so on, creating an endless chain of jobs.
 
 ---
 
