@@ -3,7 +3,7 @@
 > 30-day Salesforce challenge: building a recruitment app for **TalentBridge**,
 > a fictional IT staffing agency in Hyderabad 🇮🇳
 
-![Progress](https://img.shields.io/badge/progress-19%2F30%20days-00A1E0?style=flat-square&logo=salesforce&logoColor=white)
+![Progress](https://img.shields.io/badge/progress-20%2F30%20days-00A1E0?style=flat-square&logo=salesforce&logoColor=white)
 ![Org](https://img.shields.io/badge/org-Developer%20Edition-032D60?style=flat-square)
 ![Week](https://img.shields.io/badge/week%202-complete-2E844A?style=flat-square)
 
@@ -30,6 +30,7 @@
 | 17 | Settings the Client Can Change | ✅ |
 | 18 | Work in the Background | ✅ |
 | 19 | The Night Shift | ✅ |
+| 20 | Talking to Other Systems | ✅ |
 
 ---
 
@@ -435,4 +436,27 @@ every month, no specific weekday: every day at 2:00 AM. Every weekday at 7 AM is
 be `?`.
 
 ---
+### 🌐 Day 20 — Talking to Other Systems
+
+**🛠️ What I built**
+- PIN Code, City and State fields on Candidate 📮
+- A **Remote Site Setting** for `https://api.postalpincode.in`, since Salesforce blocks
+  calls to unlisted sites
+- **PinCodeService**: an HTTP callout to India Post's public API that parses the JSON
+  and returns the city and state, with clear errors for bad responses
+- Filled Priya's City and State from PIN code 500081 ✅
+- **PinCodeServiceTest** with two `HttpCalloutMock` classes: a successful lookup, and
+  `"PostOffice":null` throwing `PinCodeException`
+
+**💡 Learned:** Apex can call external services with `HttpRequest` and parse JSON with
+`JSON.deserializeUntyped()`. A callout must come before any DML in the same
+transaction, and tests can't call real services, so mocks return a fixed answer.
+
+**⭐ Bonus:** A Remote Site Setting only allows the URL, so any password or key would
+have to live in the code. A Named Credential stores the URL and the authentication
+securely in Setup, adds it to each call automatically, and lets admins rotate keys
+without a deploy.
+
+---
+
 📢 Following along on LinkedIn with **#PermiesIntelliSF30**
