@@ -3,9 +3,9 @@
 > 30-day Salesforce challenge: building a recruitment app for **TalentBridge**,
 > a fictional IT staffing agency in Hyderabad 🇮🇳
 
-![Progress](https://img.shields.io/badge/progress-20%2F30%20days-00A1E0?style=flat-square&logo=salesforce&logoColor=white)
+![Progress](https://img.shields.io/badge/progress-21%2F30%20days-00A1E0?style=flat-square&logo=salesforce&logoColor=white)
 ![Org](https://img.shields.io/badge/org-Developer%20Edition-032D60?style=flat-square)
-![Week](https://img.shields.io/badge/week%202-complete-2E844A?style=flat-square)
+![Week](https://img.shields.io/badge/week%203-complete-2E844A?style=flat-square)
 
 ## 🗺️ Progress
 
@@ -31,6 +31,7 @@
 | 18 | Work in the Background | ✅ |
 | 19 | The Night Shift | ✅ |
 | 20 | Talking to Other Systems | ✅ |
+| 21 | Break-Fix Lab: The Job That Failed Quietly | ✅ |
 
 ---
 
@@ -456,6 +457,32 @@ transaction, and tests can't call real services, so mocks return a fixed answer.
 have to live in the code. A Named Credential stores the URL and the authentication
 securely in Setup, adds it to each call automatically, and lets admins rotate keys
 without a deploy.
+
+---
+### 🔕 Day 21 — Break-Fix Lab: The Job That Failed Quietly
+
+**🛠️ What I did**
+- **Reproduced** it: cleared Stale After Days in the Recruiting Setting, ran the batch,
+  and found `Attempt to de-reference a null object` in **Setup > Apex Jobs** 💥
+- **Found** the line: `Stale_After_Days__c.intValue()` in `start()`, called on an
+  empty value
+- **Fixed** the cause: `RecruitingSettings` now uses `?.` and `??` to fall back to safe
+  defaults when the record or a field is empty, and I restored the value to 14
+- **Made failures visible**: `finish()` now reads `AsyncApexJob` and writes an
+  Error Log when any batch fails 🔔
+- Deleted and re-scheduled the nightly job, since scheduled classes are locked
+
+**💡 Learned:** Background jobs fail quietly, so monitoring has to be built in. A
+fallback must cover every way a value can be missing, not only the one you thought
+of. `finish()` doesn't run when `start()` fails, so `start()` needs its own protection.
+
+**⭐ Bonus — Incident note:**
+> **What failed:** The nightly batch failed in `start()` because an admin left
+> Stale After Days empty, so nothing was flagged.
+> **Why nobody noticed:** Batch jobs fail in the background; the only trace was a
+> "Failed" row in Setup > Apex Jobs, and `finish()` never ran.
+> **Prevention:** `RecruitingSettings` now falls back to safe defaults for empty
+> values, and `finish()` writes an Error Log whenever a batch fails.
 
 ---
 
